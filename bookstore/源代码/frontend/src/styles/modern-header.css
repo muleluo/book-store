@@ -1,0 +1,405 @@
+/* 现代页眉设计 - 基于示例图片，适配深色主题 */
+
+/* 顶部装饰条 - 跟随活跃菜单项 */
+.header-top-bar {
+  height: 4px;
+  background: linear-gradient(90deg, #e91e63 0%, #f06292 100%);
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1;
+  border-radius: 2px;
+}
+
+/* Header 容器 */
+.modern-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(30, 30, 35, 0.95);
+  backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+  height: 70px;
+  display: flex;
+  align-items: center;
+  padding: 0 50px;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateY(0);
+}
+
+/* 向下滚动时隐藏 */
+.modern-header.hidden {
+  transform: translateY(-100%);
+}
+
+/* 向上滚动时显示 */
+.modern-header.visible {
+  transform: translateY(0);
+}
+
+/* Logo 区域 */
+.modern-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-right: 60px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+.modern-logo:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+.modern-logo .logo-icon {
+  font-size: 24px;
+  filter: drop-shadow(0 2px 4px rgba(233, 30, 99, 0.3));
+}
+
+/* 导航菜单容器 */
+.modern-nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* 导航菜单项 */
+.modern-nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #b0b0b0;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 8px;
+  white-space: nowrap;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  letter-spacing: 0.3px;
+  height: 70px;
+}
+
+/* 首页高亮状态 */
+.modern-nav-item.active {
+  color: #e91e63;
+  font-weight: 600;
+  background: rgba(233, 30, 99, 0.08);
+}
+
+.modern-nav-item.active .nav-icon {
+  color: #e91e63;
+  filter: drop-shadow(0 0 8px rgba(233, 30, 99, 0.4));
+}
+
+/* Hover 效果 */
+.modern-nav-item:hover {
+  color: #e91e63;
+  background: rgba(233, 30, 99, 0.06);
+  transform: translateY(-1px);
+}
+
+.modern-nav-item:hover .nav-icon {
+  transform: scale(1.1);
+  color: #e91e63;
+}
+
+/* 图标样式 */
+.nav-icon {
+  font-size: 18px;
+  transition: all 0.25s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* NEW 标签 */
+.new-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 12px;
+  margin-left: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 8px rgba(255, 107, 53, 0.4);
+  animation: pulse-badge 2s ease-in-out infinite;
+}
+
+@keyframes pulse-badge {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 2px 8px rgba(255, 107, 53, 0.4);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(255, 107, 53, 0.6);
+  }
+}
+
+/* 下拉箭头 */
+.dropdown-arrow {
+  font-size: 12px;
+  margin-left: 4px;
+  transition: transform 0.25s ease;
+  opacity: 0.7;
+}
+
+.modern-nav-item:hover .dropdown-arrow {
+  transform: translateY(2px);
+  opacity: 1;
+}
+
+/* 下拉菜单 */
+.nav-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  background: rgba(30, 30, 35, 0.98);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  padding: 8px;
+  min-width: 200px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1000;
+}
+
+.modern-nav-item:hover .nav-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.nav-dropdown-item {
+  padding: 10px 16px;
+  color: #b0b0b0;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.nav-dropdown-item:hover {
+  background: rgba(233, 30, 99, 0.1);
+  color: #e91e63;
+  transform: translateX(4px);
+}
+
+/* 右侧用户区域 */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto;
+}
+
+/* 搜索按钮 */
+.search-button,
+.filter-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #b0b0b0;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.search-button:hover,
+.filter-button:hover {
+  background: rgba(233, 30, 99, 0.1);
+  border-color: rgba(233, 30, 99, 0.3);
+  color: #e91e63;
+  transform: scale(1.05);
+}
+
+/* 筛选激活标记 */
+.filter-active-badge {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 16px;
+  height: 16px;
+  background: linear-gradient(135deg, #e91e63 0%, #f06292 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(233, 30, 99, 0.5);
+  animation: pop-in 0.3s ease;
+}
+
+@keyframes pop-in {
+  0% {
+    transform: scale(0);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* 用户头像 */
+.user-avatar-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.user-avatar-wrapper:hover {
+  background: rgba(233, 30, 99, 0.1);
+  border-color: rgba(233, 30, 99, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(233, 30, 99, 0.2);
+}
+
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid rgba(233, 30, 99, 0.5);
+  transition: all 0.25s ease;
+}
+
+.user-avatar-wrapper:hover .user-avatar {
+  border-color: #e91e63;
+  box-shadow: 0 0 12px rgba(233, 30, 99, 0.4);
+}
+
+.user-name {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* 购物车徽章增强 */
+.cart-badge-wrapper {
+  position: relative;
+}
+
+.cart-count {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: linear-gradient(135deg, #e91e63 0%, #f06292 100%);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 10px;
+  min-width: 18px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(233, 30, 99, 0.5);
+  animation: bounce-in 0.5s ease;
+}
+
+@keyframes bounce-in {
+  0% {
+    transform: scale(0);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* 响应式设计 */
+@media (max-width: 1200px) {
+  .modern-header {
+    padding: 0 30px;
+  }
+
+  .modern-nav-item {
+    padding: 10px 18px;
+    font-size: 15px;
+  }
+
+  .modern-logo {
+    margin-right: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .modern-header {
+    padding: 0 16px;
+    height: 60px;
+  }
+
+  .modern-logo {
+    font-size: 16px;
+    margin-right: 20px;
+  }
+
+  .modern-nav-menu {
+    gap: 4px;
+  }
+
+  .modern-nav-item {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+
+  .nav-icon {
+    font-size: 16px;
+  }
+
+  .user-name {
+    display: none;
+  }
+
+  .new-badge {
+    font-size: 9px;
+    padding: 2px 6px;
+  }
+}
+
+/* 平滑滚动 */
+html {
+  scroll-behavior: smooth;
+}
+
+/* 页面内容区域适配 */
+.page-content-wrapper {
+  margin-top: 70px; /* 为固定的 header 留空间 */
+}

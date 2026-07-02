@@ -1,0 +1,352 @@
+/* 移动端响应式样式 */
+
+/* 暗夜模式全局样式 */
+.dark-table .ant-table {
+  background: transparent !important;
+  color: #fff !important;
+}
+
+.dark-table .ant-table-thead > tr > th {
+  background: rgba(0, 0, 0, 0.3) !important;
+  color: #fff !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+.dark-table .ant-table-tbody > tr > td {
+  background: transparent !important;
+  color: #fff !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.dark-table .ant-table-tbody > tr:hover > td {
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
+.dark-table .ant-checkbox-wrapper {
+  color: #fff !important;
+}
+
+/* 输入框暗夜模式 */
+.ant-input,
+.ant-input-number,
+.ant-input-number-input,
+.ant-picker,
+.ant-input-password {
+  background: rgba(0, 0, 0, 0.3) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: #fff !important;
+}
+
+/* Select选择框暗夜模式 - 使用更高优先级 */
+.dark-select .ant-select-selector,
+.dark-select.ant-select .ant-select-selector,
+.ant-select.dark-select:not(.ant-select-customize-input) .ant-select-selector,
+.ant-select .ant-select-selector,
+.ant-select-selector,
+.ant-select-single .ant-select-selector,
+.ant-select-multiple .ant-select-selector,
+.ant-select:not(.ant-select-customize-input) .ant-select-selector {
+  background-color: rgba(0, 0, 0, 0.3) !important;
+  background: rgba(0, 0, 0, 0.3) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: #fff !important;
+}
+
+.dark-select-dropdown,
+.dark-select-dropdown .ant-select-item {
+  background: rgba(30, 30, 30, 0.95) !important;
+}
+
+.ant-input-affix-wrapper {
+  background: rgba(0, 0, 0, 0.3) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+.ant-input-affix-wrapper > input.ant-input {
+  background: transparent !important;
+  border: none !important;
+  color: #fff !important;
+}
+
+.ant-input-affix-wrapper .ant-input-prefix,
+.ant-input-affix-wrapper .ant-input-suffix {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.ant-input::placeholder,
+.ant-select-selection-placeholder,
+.ant-input-affix-wrapper input::placeholder {
+  color: rgba(255, 255, 255, 0.65) !important;
+  opacity: 1 !important;
+}
+
+.ant-input:hover,
+.ant-input:focus,
+.ant-input-affix-wrapper:hover,
+.ant-input-affix-wrapper-focused,
+.ant-input-number:hover,
+.ant-input-number:focus {
+  background: rgba(0, 0, 0, 0.4) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+.ant-select:hover .ant-select-selector,
+.ant-select-focused .ant-select-selector,
+.ant-select-open .ant-select-selector {
+  background: rgba(0, 0, 0, 0.4) !important;
+  background-color: rgba(0, 0, 0, 0.4) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+.ant-select-arrow {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.ant-select-selection-item {
+  color: #fff !important;
+}
+
+.ant-select-selection-search-input {
+  color: #fff !important;
+}
+
+.ant-input-group-addon {
+  background: rgba(0, 0, 0, 0.3) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: #fff !important;
+}
+
+.ant-input-search-button {
+  background: rgba(0, 0, 0, 0.3) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: #fff !important;
+}
+
+.ant-input-search-button:hover {
+  background: rgba(0, 0, 0, 0.5) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Dropdown菜单暗夜模式 */
+.ant-dropdown-menu {
+  background: rgba(30, 30, 30, 0.95) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+.ant-dropdown-menu-item {
+  color: #fff !important;
+}
+
+.ant-dropdown-menu-item:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+.ant-dropdown-menu-item-divider {
+  background: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Select下拉列表暗夜模式 */
+.ant-select-dropdown {
+  background: rgba(30, 30, 30, 0.95) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+.ant-select-item {
+  color: #fff !important;
+}
+
+.ant-select-item-option-selected {
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+.ant-select-item-option:hover {
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
+.ant-select-clear {
+  background: rgba(0, 0, 0, 0.3) !important;
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+/* Radio按钮暗夜模式 */
+.ant-radio-wrapper {
+  color: #fff !important;
+}
+
+.ant-radio-inner {
+  background: rgba(0, 0, 0, 0.3) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+.ant-radio-checked .ant-radio-inner {
+  border-color: #1890ff !important;
+}
+
+/* Tabs暗夜模式 */
+.ant-tabs-tab {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: #fff !important;
+}
+
+.ant-tabs-ink-bar {
+  background: #1890ff !important;
+}
+
+/* Pagination暗夜模式 */
+.ant-pagination-item {
+  background: rgba(0, 0, 0, 0.3) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+.ant-pagination-item a {
+  color: #fff !important;
+}
+
+.ant-pagination-item-active {
+  background: rgba(24, 144, 255, 0.3) !important;
+  border-color: #1890ff !important;
+}
+
+.ant-pagination-prev button,
+.ant-pagination-next button {
+  color: #fff !important;
+  background: rgba(0, 0, 0, 0.3) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+.ant-pagination-total-text {
+  color: #fff !important;
+}
+
+/* Descriptions暗夜模式 */
+.ant-descriptions-item-label {
+  color: #ccc !important;
+  background: rgba(0, 0, 0, 0.2) !important;
+}
+
+.ant-descriptions-item-content {
+  color: #fff !important;
+  background: transparent !important;
+}
+
+.ant-descriptions-bordered .ant-descriptions-item-label,
+.ant-descriptions-bordered .ant-descriptions-item-content {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.ant-descriptions-view {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* 小屏幕（手机） */
+@media (max-width: 768px) {
+  /* 全局字体调整 */
+  body {
+    font-size: 14px;
+  }
+
+  /* 卡片间距调整 */
+  .ant-card {
+    margin-bottom: 12px;
+  }
+
+  /* 按钮调整 */
+  .ant-btn {
+    padding: 4px 12px;
+    font-size: 14px;
+  }
+
+  .ant-btn-lg {
+    padding: 8px 16px;
+    font-size: 16px;
+  }
+
+  /* 表格横向滚动 */
+  .ant-table-wrapper {
+    overflow-x: auto;
+  }
+
+  /* 表单项调整 */
+  .ant-form-item {
+    margin-bottom: 16px;
+  }
+
+  /* 统计卡片调整 */
+  .ant-statistic-title {
+    font-size: 12px;
+  }
+
+  .ant-statistic-content {
+    font-size: 18px;
+  }
+
+  /* 页面内边距调整 */
+  .ant-layout-content {
+    padding: 12px !important;
+  }
+
+  /* 搜索框调整 */
+  .ant-input-search {
+    width: 100% !important;
+  }
+
+  /* 分页器调整 */
+  .ant-pagination {
+    text-align: center;
+  }
+
+  .ant-pagination-item,
+  .ant-pagination-prev,
+  .ant-pagination-next {
+    min-width: 28px;
+    height: 28px;
+    line-height: 28px;
+    font-size: 12px;
+  }
+
+  /* 模态框调整 */
+  .ant-modal {
+    max-width: calc(100vw - 32px);
+    margin: 16px auto;
+  }
+
+  .ant-modal-body {
+    padding: 16px;
+  }
+
+  /* 抽屉调整 */
+  .ant-drawer-body {
+    padding: 16px;
+  }
+
+  /* 描述列表调整 */
+  .ant-descriptions-item-label {
+    font-size: 12px;
+  }
+
+  .ant-descriptions-item-content {
+    font-size: 14px;
+  }
+}
+
+/* 中等屏幕（平板） */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .ant-layout-content {
+    padding: 16px !important;
+  }
+
+  .ant-card {
+    margin-bottom: 16px;
+  }
+}
+
+/* 大屏幕优化 */
+@media (min-width: 1920px) {
+  .ant-layout-content {
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+}

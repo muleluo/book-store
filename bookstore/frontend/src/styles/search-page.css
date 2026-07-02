@@ -1,0 +1,270 @@
+/* 搜索页面样式 */
+.search-page {
+  min-height: calc(100vh - 200px);
+  padding: 40px 0;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.search-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* 搜索框容器 */
+.search-input-wrapper {
+  position: relative;
+  margin-bottom: 40px;
+}
+
+.search-input {
+  height: 60px;
+  background: rgba(30, 30, 35, 0.8);
+  backdrop-filter: blur(20px);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  font-size: 16px;
+  color: #fff;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.search-input:hover,
+.search-input:focus {
+  border-color: rgba(233, 30, 99, 0.5);
+  box-shadow: 0 4px 30px rgba(233, 30, 99, 0.2);
+  background: rgba(30, 30, 35, 0.9);
+}
+
+.search-input input {
+  background: transparent !important;
+  color: #fff !important;
+  font-size: 16px;
+}
+
+.search-input input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.search-input .ant-input-clear-icon {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.search-input .ant-input-clear-icon:hover {
+  color: #e91e63;
+}
+
+/* 搜索建议下拉 */
+.search-suggestions {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: rgba(30, 30, 35, 0.98);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  z-index: 1000;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.suggestion-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.suggestion-item:last-child {
+  border-bottom: none;
+}
+
+.suggestion-item:hover {
+  background: rgba(233, 30, 99, 0.1);
+  transform: translateX(4px);
+}
+
+.suggestion-cover {
+  width: 50px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-right: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.suggestion-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.suggestion-title {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.suggestion-author {
+  color: #b0b0b0;
+  font-size: 13px;
+}
+
+.suggestion-price {
+  color: #e91e63;
+  font-size: 16px;
+  font-weight: 600;
+  margin-left: 12px;
+}
+
+/* 搜索结果 */
+.search-results {
+  animation: fadeIn 0.4s ease;
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+}
+
+.results-header {
+  color: #fff;
+  font-size: 18px;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid rgba(233, 30, 99, 0.3);
+}
+
+.results-count {
+  color: #e91e63;
+  font-weight: 600;
+  font-size: 20px;
+  margin: 0 4px;
+}
+
+/* 书籍卡片 */
+.book-card {
+  background: rgba(30, 30, 35, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.book-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 40px rgba(233, 30, 99, 0.2);
+  border-color: rgba(233, 30, 99, 0.3);
+}
+
+.book-cover-wrapper {
+  height: 280px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.book-cover-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.book-card:hover .book-cover-wrapper img {
+  transform: scale(1.05);
+}
+
+.book-card .ant-card-body {
+  padding: 16px;
+  background: rgba(20, 20, 25, 0.6);
+}
+
+.book-title {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.book-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.book-author {
+  color: #b0b0b0;
+  font-size: 14px;
+}
+
+.book-price {
+  color: #e91e63;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .search-page {
+    padding: 20px 0;
+  }
+
+  .search-input {
+    height: 50px;
+    font-size: 14px;
+  }
+
+  .suggestion-cover {
+    width: 40px;
+    height: 56px;
+  }
+
+  .suggestion-title {
+    font-size: 14px;
+  }
+
+  .suggestion-price {
+    font-size: 14px;
+  }
+
+  .book-cover-wrapper {
+    height: 220px;
+  }
+}

@@ -1,0 +1,190 @@
+/* 从 WordPress 主题提取的导航栏样式 */
+
+/* 基础导航容器样式 */
+.custom-header-navigation {
+  --navigation-layout-justification-setting: flex-start;
+  --navigation-layout-direction: row;
+  --navigation-layout-wrap: wrap;
+  --navigation-layout-justify: flex-start;
+  --navigation-layout-align: center;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* 导航列表样式 */
+.custom-header-navigation ul {
+  margin-bottom: 0;
+  margin-left: 0;
+  margin-top: 0;
+  padding-left: 0;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+
+.custom-header-navigation ul li {
+  list-style: none;
+  padding: 0;
+}
+
+/* 导航项样式 */
+.custom-header-navigation .nav-item {
+  align-items: center;
+  display: flex;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.custom-header-navigation .nav-item a {
+  text-decoration: none;
+  color: inherit;
+  padding: 0.5em 1em;
+  display: block;
+  transition: all 0.3s ease;
+}
+
+.custom-header-navigation .nav-item a:hover,
+.custom-header-navigation .nav-item a:focus {
+  text-decoration: none;
+  opacity: 0.8;
+  transform: translateY(-2px);
+}
+
+/* 子菜单样式 */
+.custom-header-navigation .submenu-container {
+  background-color: inherit;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  top: 100%;
+  left: -1px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.1s linear;
+  z-index: 2;
+  min-width: 200px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.custom-header-navigation .nav-item:hover .submenu-container {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 响应式导航 */
+.custom-header-navigation.is-vertical {
+  --navigation-layout-direction: column;
+  --navigation-layout-justify: initial;
+  --navigation-layout-align: flex-start;
+  flex-direction: column;
+}
+
+.custom-header-navigation.items-justified-center {
+  --navigation-layout-justification-setting: center;
+  --navigation-layout-justify: center;
+  justify-content: center;
+}
+
+.custom-header-navigation.items-justified-right {
+  --navigation-layout-justification-setting: flex-end;
+  --navigation-layout-justify: flex-end;
+  justify-content: flex-end;
+}
+
+.custom-header-navigation.items-justified-space-between {
+  --navigation-layout-justification-setting: space-between;
+  --navigation-layout-justify: space-between;
+  justify-content: space-between;
+}
+
+/* 移动端响应式 */
+@media (max-width: 768px) {
+  .custom-header-navigation ul {
+    flex-direction: column;
+    gap: 0.5em;
+  }
+
+  .custom-header-navigation .nav-item a {
+    padding: 0.75em 1em;
+  }
+}
+
+/* Header 容器增强样式 */
+.enhanced-header {
+  backdrop-filter: blur(16px) saturate(180%);
+  background-color: rgba(0, 0, 0, 0.5);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+.enhanced-header:hover {
+  background-color: rgba(0, 0, 0, 0.6);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Logo 样式 */
+.header-logo {
+  font-size: 20px;
+  font-weight: bold;
+  color: #fff;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.header-logo:hover {
+  transform: scale(1.05);
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+/* 用户菜单样式 */
+.user-menu-dropdown {
+  background: rgba(30, 30, 30, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+}
+
+/* 菜单项悬停效果 */
+.nav-menu-item {
+  transition: all 0.2s ease;
+  border-radius: 4px;
+}
+
+.nav-menu-item:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: translateX(4px);
+}
+
+/* Badge 样式增强 */
+.cart-badge {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+/* 滚动时的 Header 样式 */
+.header-scrolled {
+  background-color: rgba(0, 0, 0, 0.8);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* 平滑过渡效果 */
+* {
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}

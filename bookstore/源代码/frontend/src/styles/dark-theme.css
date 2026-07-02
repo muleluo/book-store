@@ -1,0 +1,106 @@
+/* 暗夜主题全局样式 - 使用最高优先级覆盖Ant Design CSS-in-JS */
+
+/* Select选择框 */
+.ant-select:not(.ant-select-customize-input) .ant-select-selector,
+.ant-select-single:not(.ant-select-customize-input) .ant-select-selector,
+.ant-select-multiple .ant-select-selector,
+div.ant-select .ant-select-selector,
+span.ant-select .ant-select-selector {
+  background-color: rgba(0, 0, 0, 0.3) !important;
+  background: rgba(0, 0, 0, 0.3) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: #fff !important;
+}
+
+.ant-select:hover .ant-select-selector,
+.ant-select-focused .ant-select-selector,
+.ant-select-open .ant-select-selector {
+  background: rgba(0, 0, 0, 0.4) !important;
+  background-color: rgba(0, 0, 0, 0.4) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Input输入框 */
+input.ant-input,
+textarea.ant-input,
+.ant-input-number,
+.ant-input-affix-wrapper {
+  background: rgba(0, 0, 0, 0.3) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: #fff !important;
+}
+
+.ant-input-affix-wrapper > input.ant-input {
+  background: transparent !important;
+  color: #fff !important;
+}
+
+input.ant-input:hover,
+input.ant-input:focus,
+textarea.ant-input:hover,
+textarea.ant-input:focus,
+.ant-input-affix-wrapper:hover,
+.ant-input-affix-wrapper-focused {
+  background: rgba(0, 0, 0, 0.4) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Placeholder */
+input.ant-input::placeholder,
+textarea.ant-input::placeholder,
+.ant-input-affix-wrapper input::placeholder,
+.ant-select-selection-placeholder {
+  color: rgba(255, 255, 255, 0.65) !important;
+  opacity: 1 !important;
+}
+
+/* Select下拉列表 */
+.ant-select-dropdown {
+  background: rgba(30, 30, 30, 0.95) !important;
+}
+
+.ant-select-item {
+  color: #fff !important;
+}
+
+.ant-select-item-option-selected {
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+.ant-select-item-option:hover {
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Select箭头和文字 */
+.ant-select-arrow,
+.ant-select-clear {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.ant-select-selection-item {
+  color: #fff !important;
+}
+
+.ant-select-selection-search-input {
+  color: #fff !important;
+}
+
+/* InputNumber */
+.ant-input-number-input {
+  background: transparent !important;
+  color: #fff !important;
+}
+
+.ant-input-number-handler-wrap {
+  background: rgba(0, 0, 0, 0.2) !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+.ant-input-number-handler {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.ant-input-number-handler:hover {
+  color: #fff !important;
+}

@@ -1,0 +1,184 @@
+/* 登录过渡覆盖层 */
+.login-transition-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: fadeIn 0.6s ease-in;
+}
+
+.login-transition-overlay.fade-out {
+  animation: fadeOut 0.6s ease-out forwards;
+}
+
+.transition-content {
+  text-align: center;
+  color: white;
+}
+
+.transition-content .logo {
+  font-size: 80px;
+  margin-bottom: 20px;
+  animation: scaleIn 0.8s ease-out;
+}
+
+.transition-content .logo-image {
+  max-width: 500px;
+  max-height: 500px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  margin-bottom: 30px;
+  animation: scaleIn 0.8s ease-out;
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.3));
+}
+
+.transition-content .welcome-text {
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: 4px;
+  animation: slideUp 0.8s ease-out 0.2s both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* View Transitions API 样式 */
+::view-transition-old(page-content),
+::view-transition-new(page-content),
+::view-transition-old(login-page),
+::view-transition-new(login-page) {
+  animation-duration: 0.4s;
+  animation-timing-function: ease-in-out;
+}
+
+/* 向下过渡：旧内容向下淡出 */
+[data-transition="down"]::view-transition-old(page-content),
+[data-transition="down"]::view-transition-old(login-page) {
+  animation-name: slideDownFadeOut;
+}
+
+/* 向下过渡：新内容从上往下淡入 */
+[data-transition="down"]::view-transition-new(page-content),
+[data-transition="down"]::view-transition-new(login-page) {
+  animation-name: slideDownFadeIn;
+  animation-delay: 0.2s;
+}
+
+/* 向上过渡：旧内容向上淡出 */
+[data-transition="up"]::view-transition-old(page-content),
+[data-transition="up"]::view-transition-old(login-page) {
+  animation-name: slideUpFadeOut;
+}
+
+/* 向上过渡：新内容从下往上淡入 */
+[data-transition="up"]::view-transition-new(page-content),
+[data-transition="up"]::view-transition-new(login-page) {
+  animation-name: slideUpFadeIn;
+  animation-delay: 0.2s;
+}
+
+@keyframes slideDownFadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+}
+
+@keyframes slideDownFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUpFadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+}
+
+@keyframes slideUpFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes contentFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes contentFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
